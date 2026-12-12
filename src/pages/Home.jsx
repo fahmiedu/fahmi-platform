@@ -17,7 +17,7 @@ export default function Home() {
         </div>
         <div>
           <h1 className="text-2xl font-black">منصة فهمي التعليمية</h1>
-          <p className="text-sm font-semibold" style={{ color: '#c4b5fd' }}>للمعلم والطالب على منهج قطر</p>
+          <p className="text-sm font-semibold" style={{ color: '#c4b5fd' }}>للغة العربية على منهج قطر</p>
         </div>
         <span className="chip mr-auto">مجاني 100%</span>
       </header>
@@ -27,7 +27,7 @@ export default function Home() {
           فصلك… <span className="grad-text">أذكى</span>، أمتع، وأقرب <span className="grad-text">لطلابك</span>
         </h2>
         <p className="mt-4 text-lg font-semibold leading-loose" style={{ color: '#ddd6fe' }}>
-          ملازم متمايزة لكل مستوى، ألعاب تفاعلية تصنعها بدقيقة، ولعب جماعي مباشر داخل الفصل. كل هذا في مكان واحد.
+          ملازم ومراجعات لغتنا الجميلة بثلاثة مستويات، ألعاب تفاعلية تصنعها بدقيقة، ولعب جماعي مباشر داخل الفصل. كل هذا في مكان واحد.
         </p>
       </section>
 
@@ -59,7 +59,7 @@ export default function Home() {
         <div className="glass-strong p-4 flex justify-around text-center text-sm font-bold" style={{ color: '#e9d5ff' }}>
           <div><b className="block text-xl" style={{ color: '#fbbf24' }}>0 ر.ق</b>تكلفة التشغيل</div>
           <div><b className="block text-xl">📱💻</b>جوال وكمبيوتر</div>
-          <div><b className="block text-xl">🇶🇦</b>مفهرس على منهج قطر</div>
+          <div><b className="block text-xl">🇶🇦</b>متخصصة باللغة العربية</div>
         </div>
       </footer>
     </div>

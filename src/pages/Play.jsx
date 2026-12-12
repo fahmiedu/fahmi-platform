@@ -32,7 +32,6 @@ export default function Play() {
       if (idx + 1 < qs.length) setIdx(idx + 1)
       else {
         setDone(true)
-        supabase.from('solo_results').insert({ game_id: game.id, player_name: name, score: score + (j === q.correct ? 100 : 0), wrong_lessons: wrong })
       }
     }, 1200)
   }
@@ -46,7 +45,7 @@ export default function Play() {
         <span className="text-6xl">🏁</span>
         <h2 className="text-3xl font-black">{game.lessons?.title || 'لعبة تعليمية'}</h2>
         <p className="font-semibold" style={{ color: '#c4b5fd' }}>{qs.length} سؤالًا • كل إجابة صحيحة = 100 نقطة</p>
-        <input className="fdd" style={{ textAlign: 'center' }} placeholder="اكتب اسمك يا بطل" value={name} onChange={(e) => setName(e.target.value)} />
+        <input className="fdd" style={{ textAlign: 'center' }} placeholder="اختر اسمًا مستعارًا" value={name} onChange={(e) => setName(e.target.value)} />
         <button className="btn-gold p-4 text-2xl" disabled={!name.trim()} onClick={() => setStarted(true)}>▶️ ابدأ اللعب</button>
       </div>
     </div>

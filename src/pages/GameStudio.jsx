@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { useAuth } from '../lib/auth'
 import { supabase } from '../lib/supabase'
-import { getGrades, getSubjects, getLessons, makeCode } from '../lib/api'
+import { getGrades, getArabicLessons, makeCode } from '../lib/api'
 
 const TEMPLATES = [
   { key: 'race', icon: '🏁', name: 'سباق الأسئلة' },
@@ -19,7 +19,6 @@ export default function GameStudio() {
   const [grades, setGrades] = useState([]); const [subjects, setSubjects] = useState([]); const [lessons, setLessons] = useState([])
   const [gradeId, setGradeId] = useState(params.get('grade') || '')
   const [semester, setSemester] = useState(Number(params.get('semester') || 1))
-  const [subjectId, setSubjectId] = useState(params.get('subject') || '')
   const [lessonId, setLessonId] = useState('')
   const [template, setTemplate] = useState('race')
   const [questions, setQuestions] = useState([])
@@ -29,12 +28,11 @@ export default function GameStudio() {
   const [shareCode, setShareCode] = useState('')
 
   useEffect(() => { getGrades().then((g) => { setGrades(g); if (!gradeId && g.length) setGradeId(String(g[8]?.id || g[0].id)) }) }, [])
-  useEffect(() => { if (gradeId) getSubjects(gradeId).then((s) => { setSubjects(s); if (s.length && !s.find(x => String(x.id) === subjectId)) setSubjectId(String(s[0].id)) }) }, [gradeId])
-  useEffect(() => { if (subjectId) getLessons(subjectId, semester).then((l) => { setLessons(l); setLessonId(l.length ? String(l[0].id) : '') }) }, [subjectId, semester])
+  useEffect(() => { if (gradeId) getArabicLessons(gradeId, semester).then((l) => { setLessons(l); setLessonId(l.length ? String(l[0].id) : '') }) }, [gradeId, semester])
 
   const lesson = lessons.find((l) => String(l.id) === lessonId)
   const grade = grades.find((g) => String(g.id) === gradeId)
-  const subject = subjects.find((s) => String(s.id) === subjectId)
+  const subject = { name: 'اللغة العربية' }
 
   async function aiFill() {
     setBusy(true); setError(''); setMsg('')
@@ -74,7 +72,7 @@ export default function GameStudio() {
       <div className="glass mt-5 p-4 flex items-center gap-3 flex-wrap text-sm font-bold">
         <select className="fdd" style={{ width: 'auto' }} value={gradeId} onChange={(e) => setGradeId(e.target.value)}>{grades.map((g) => <option key={g.id} value={g.id}>الصف {g.name}</option>)}</select>
         <select className="fdd" style={{ width: 'auto' }} value={semester} onChange={(e) => setSemester(Number(e.target.value))}><option value={1}>الفصل الأول</option><option value={2}>الفصل الثاني</option></select>
-        <select className="fdd" style={{ width: 'auto' }} value={subjectId} onChange={(e) => setSubjectId(e.target.value)}>{subjects.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}</select>
+        <span className="chip" style={{ color: '#5eead4' }}>📖 اللغة العربية</span>
         <select className="fdd" style={{ width: 'auto' }} value={lessonId} onChange={(e) => setLessonId(e.target.value)}>
           {lessons.length === 0 && <option value="">— لا دروس بعد —</option>}
           {lessons.map((l) => <option key={l.id} value={l.id}>{l.title}</option>)}
@@ -94,7 +92,7 @@ export default function GameStudio() {
       </div>
 
       <h3 className="mt-6 text-xl font-black" style={{ color: '#fde68a' }}>2️⃣ المحتوى</h3>
-      <button className="btn-gold mt-3 p-4 text-xl w-full" onClick={aiFill} disabled={busy || !lesson}>
+      <button className="btn-gold mt-3 p-4 text-xl w-full" disabled title="التوليد متوقف مؤقتًا">
         {busy ? '⏳ يعبّئ…' : '✨ عبّئ بالذكاء الاصطناعي من الدرس'}
       </button>
       {error && <p className="mt-3 text-center font-bold" style={{ color: '#fca5a5' }}>{error}</p>}

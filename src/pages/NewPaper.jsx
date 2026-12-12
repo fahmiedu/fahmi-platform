@@ -2,15 +2,14 @@ import { useEffect, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { useAuth } from '../lib/auth'
 import { supabase } from '../lib/supabase'
-import { getGrades, getSubjects, getLessons } from '../lib/api'
+import { getGrades, getArabicLessons } from '../lib/api'
 
 export default function NewPaper() {
   const { user } = useAuth()
   const [params] = useSearchParams()
-  const [grades, setGrades] = useState([]); const [subjects, setSubjects] = useState([]); const [lessons, setLessons] = useState([])
+  const [grades, setGrades] = useState([]); const [lessons, setLessons] = useState([])
   const [gradeId, setGradeId] = useState(params.get('grade') || '')
   const [semester, setSemester] = useState(Number(params.get('semester') || 1))
-  const [subjectId, setSubjectId] = useState(params.get('subject') || '')
   const [lessonId, setLessonId] = useState('')
   const [school, setSchool] = useState('')
   const [file, setFile] = useState(null)
@@ -20,11 +19,10 @@ export default function NewPaper() {
   const [doneMsg, setDoneMsg] = useState('')
 
   useEffect(() => { getGrades().then((g) => { setGrades(g); if (!gradeId && g.length) setGradeId(String(g[8]?.id || g[0].id)) }) }, [])
-  useEffect(() => { if (gradeId) getSubjects(gradeId).then((s) => { setSubjects(s); if (s.length && !s.find(x => String(x.id) === subjectId)) setSubjectId(String(s[0].id)) }) }, [gradeId])
-  useEffect(() => { if (subjectId) getLessons(subjectId, semester).then((l) => { setLessons(l); setLessonId(l.length ? String(l[0].id) : '') }) }, [subjectId, semester])
+  useEffect(() => { if (gradeId) getArabicLessons(gradeId, semester).then((l) => { setLessons(l); setLessonId(l.length ? String(l[0].id) : '') }) }, [gradeId, semester])
 
   const grade = grades.find((g) => String(g.id) === gradeId)
-  const subject = subjects.find((s) => String(s.id) === subjectId)
+  const subject = { name: 'اللغة العربية' }
 
   async function convert() {
     if (!file) return
@@ -87,8 +85,6 @@ export default function NewPaper() {
           <select className="fdd" value={gradeId} onChange={(e) => setGradeId(e.target.value)}>{grades.map((g) => <option key={g.id} value={g.id}>الصف {g.name}</option>)}</select></div>
         <div><div className="fdd-label">الفصل الدراسي</div>
           <select className="fdd" value={semester} onChange={(e) => setSemester(Number(e.target.value))}><option value={1}>الأول</option><option value={2}>الثاني</option></select></div>
-        <div><div className="fdd-label">المادة</div>
-          <select className="fdd" value={subjectId} onChange={(e) => setSubjectId(e.target.value)}>{subjects.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}</select></div>
         <div><div className="fdd-label">الدرس (اختياري)</div>
           <select className="fdd" value={lessonId} onChange={(e) => setLessonId(e.target.value)}>
             <option value="">عام</option>
@@ -104,7 +100,7 @@ export default function NewPaper() {
         <input type="file" accept="application/pdf" className="hidden" onChange={(e) => setFile(e.target.files[0])} />
       </label>
 
-      <button className="btn-gold mt-5 p-5 text-2xl w-full" onClick={convert} disabled={!file || !!busy}>
+      <button className="btn-gold mt-5 p-5 text-2xl w-full" disabled title="التحويل متوقف مؤقتًا">
         {busy ? `⏳ ${busy}` : '✨ حوّلها لتدريب تفاعلي'}
       </button>
       {error && <p className="mt-4 text-center font-bold" style={{ color: '#fca5a5' }}>{error}</p>}

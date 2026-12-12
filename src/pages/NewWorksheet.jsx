@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { useAuth } from '../lib/auth'
 import { supabase } from '../lib/supabase'
-import { getGrades, getSubjects, getLessons } from '../lib/api'
+import { getGrades, getArabicLessons } from '../lib/api'
 
 const LEVELS = [
   { key: 'basic', label: '🟢 أساسي', desc: 'تأسيس المفاهيم' },
@@ -14,11 +14,9 @@ export default function NewWorksheet() {
   const { user } = useAuth()
   const [params] = useSearchParams()
   const [grades, setGrades] = useState([])
-  const [subjects, setSubjects] = useState([])
   const [lessons, setLessons] = useState([])
   const [gradeId, setGradeId] = useState(params.get('grade') || '')
   const [semester, setSemester] = useState(Number(params.get('semester') || 1))
-  const [subjectId, setSubjectId] = useState(params.get('subject') || '')
   const [lessonId, setLessonId] = useState('')
   const [level, setLevel] = useState('mid')
   const [result, setResult] = useState(null) // {basic, mid, advanced}
@@ -27,12 +25,11 @@ export default function NewWorksheet() {
   const [savedMsg, setSavedMsg] = useState('')
 
   useEffect(() => { getGrades().then((g) => { setGrades(g); if (!gradeId && g.length) setGradeId(String(g[8]?.id || g[0].id)) }) }, [])
-  useEffect(() => { if (gradeId) getSubjects(gradeId).then((s) => { setSubjects(s); if (s.length && !s.find(x => String(x.id) === subjectId)) setSubjectId(String(s[0].id)) }) }, [gradeId])
-  useEffect(() => { if (subjectId) getLessons(subjectId, semester).then((l) => { setLessons(l); setLessonId(l.length ? String(l[0].id) : '') }) }, [subjectId, semester])
+  useEffect(() => { if (gradeId) getArabicLessons(gradeId, semester).then((l) => { setLessons(l); setLessonId(l.length ? String(l[0].id) : '') }) }, [gradeId, semester])
 
   const lesson = lessons.find((l) => String(l.id) === lessonId)
   const grade = grades.find((g) => String(g.id) === gradeId)
-  const subject = subjects.find((s) => String(s.id) === subjectId)
+  const subject = { name: 'اللغة العربية' }
 
   async function generate() {
     setBusy(true); setError(''); setResult(null); setSavedMsg('')
@@ -72,8 +69,6 @@ export default function NewWorksheet() {
           <select className="fdd" value={gradeId} onChange={(e) => setGradeId(e.target.value)}>{grades.map((g) => <option key={g.id} value={g.id}>الصف {g.name}</option>)}</select></div>
         <div><div className="fdd-label">الفصل الدراسي</div>
           <select className="fdd" value={semester} onChange={(e) => setSemester(Number(e.target.value))}><option value={1}>الأول</option><option value={2}>الثاني</option></select></div>
-        <div><div className="fdd-label">المادة</div>
-          <select className="fdd" value={subjectId} onChange={(e) => setSubjectId(e.target.value)}>{subjects.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}</select></div>
         <div><div className="fdd-label">الدرس</div>
           <select className="fdd" value={lessonId} onChange={(e) => setLessonId(e.target.value)}>
             {lessons.length === 0 && <option value="">— لا دروس مسجلة لهذه المادة بعد —</option>}
@@ -81,7 +76,7 @@ export default function NewWorksheet() {
           </select></div>
       </div>
 
-      <button className="btn-gold mt-6 p-5 text-2xl w-full" onClick={generate} disabled={busy || !lesson}>
+      <button className="btn-gold mt-6 p-5 text-2xl w-full" disabled title="التوليد متوقف مؤقتًا">
         {busy ? '⏳ يولّد بالذكاء الاصطناعي…' : '✨ ولّد الملزمة (3 مستويات)'}
       </button>
       {error && <p className="mt-4 text-center font-bold" style={{ color: '#fca5a5' }}>{error}</p>}

@@ -2,17 +2,15 @@ import { useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useAuth } from '../lib/auth'
 import { supabase } from '../lib/supabase'
-import { getGrades, getSubjects, myWorksheets, myGames } from '../lib/api'
+import { getGrades, myWorksheets, myGames } from '../lib/api'
 
 export default function Teacher() {
   const { session, user } = useAuth()
   const navigate = useNavigate()
   const [profile, setProfile] = useState(null)
   const [grades, setGrades] = useState([])
-  const [subjects, setSubjects] = useState([])
   const [gradeId, setGradeId] = useState('')
   const [semester, setSemester] = useState(1)
-  const [subjectId, setSubjectId] = useState('')
   const [worksheets, setWorksheets] = useState([])
   const [games, setGames] = useState([])
 
@@ -23,9 +21,6 @@ export default function Teacher() {
   useEffect(() => {
     getGrades().then((g) => { setGrades(g); if (g.length) setGradeId(String(g[8]?.id || g[0].id)) })
   }, [])
-  useEffect(() => {
-    if (gradeId) getSubjects(gradeId).then((s) => { setSubjects(s); if (s.length) setSubjectId(String(s[0].id)) })
-  }, [gradeId])
   useEffect(() => {
     if (user) {
       supabase.from('profiles').select('*').eq('id', user.id).single().then(({ data }) => setProfile(data))
@@ -56,9 +51,7 @@ export default function Teacher() {
           <option value={1}>الفصل الأول</option>
           <option value={2}>الفصل الثاني</option>
         </select>
-        <select className="fdd" style={{ width: 'auto' }} value={subjectId} onChange={(e) => setSubjectId(e.target.value)}>
-          {subjects.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}
-        </select>
+        <span className="chip" style={{ color: '#5eead4' }}>📖 اللغة العربية</span>
       </div>
 
       <h2 className="mt-8 text-3xl font-black">أهلًا <span className="grad-text">{profile?.name || 'بك'}</span> 👋</h2>
@@ -71,16 +64,16 @@ export default function Teacher() {
 
       <h3 className="mt-8 text-xl font-black" style={{ color: '#fde68a' }}>⚡ إجراءات سريعة</h3>
       <div className="mt-4 grid grid-cols-2 gap-4">
-        <Link to={`/teacher/worksheet/new?grade=${gradeId}&semester=${semester}&subject=${subjectId}`} className="glass p-5 block">
+        <Link to={`/teacher/worksheet/new?grade=${gradeId}&semester=${semester}`} className="glass p-5 block">
           <span className="text-3xl">📚</span><h4 className="mt-2 text-lg font-extrabold">مولّد الملازم</h4>
           <p className="text-sm font-semibold" style={{ color: '#d8ccff' }}>ثلاثة مستويات لكل درس بضغطة واحدة</p>
         </Link>
-        <Link to={`/teacher/games/new?grade=${gradeId}&semester=${semester}&subject=${subjectId}`} className="glass p-5 block">
+        <Link to={`/teacher/games/new?grade=${gradeId}&semester=${semester}`} className="glass p-5 block">
           <span className="text-3xl">🕹️</span><h4 className="mt-2 text-lg font-extrabold">استوديو الألعاب</h4>
           <p className="text-sm font-semibold" style={{ color: '#d8ccff' }}>قوالب جاهزة من محتوى درسك</p>
         </Link>
         <Link to="/teacher/session/new" className="glass p-5 block"><span className="text-3xl">⚡</span><h4 className="mt-2 text-lg font-extrabold">جلسة جماعية</h4><p className="text-sm font-semibold" style={{ color: '#d8ccff' }}>منافسة حية بكود دخول ونتائج لحظية</p></Link>
-        <Link to={`/teacher/papers/new?grade=${gradeId}&semester=${semester}&subject=${subjectId}`} className="glass p-5 block"><span className="text-3xl">🏫</span><h4 className="mt-2 text-lg font-extrabold">رفع ورقة مراجعة</h4><p className="text-sm font-semibold" style={{ color: '#d8ccff' }}>حوّل أوراق مدرستك لتدريب تفاعلي مصحح آليًا</p></Link>
+        <Link to={`/teacher/papers/new?grade=${gradeId}&semester=${semester}`} className="glass p-5 block"><span className="text-3xl">🏫</span><h4 className="mt-2 text-lg font-extrabold">رفع ورقة مراجعة</h4><p className="text-sm font-semibold" style={{ color: '#d8ccff' }}>حوّل أوراق مدرستك لتدريب تفاعلي مصحح آليًا</p></Link>
       </div>
 
       <h3 className="mt-8 text-xl font-black" style={{ color: '#fde68a' }}>🕒 آخر ملازمك</h3>

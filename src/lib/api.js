@@ -17,6 +17,17 @@ export async function getLessons(subjectId, semester) {
   const { data } = await q.order('id')
   return data || []
 }
+// دروس اللغة العربية لصف معين (المنصة متخصصة بالعربية)
+export async function getArabicLessons(gradeId, semester) {
+  const { data } = await supabase
+    .from('lessons')
+    .select('id, title, unit, semester, subjects!inner(name, grade_id)')
+    .eq('subjects.grade_id', gradeId)
+    .eq('subjects.name', 'اللغة العربية')
+    .eq('semester', semester)
+    .order('id')
+  return data || []
+}
 export async function myWorksheets(teacherId) {
   const { data } = await supabase.from('worksheets').select('*, lessons(title)').eq('teacher_id', teacherId).order('created_at', { ascending: false }).limit(20)
   return data || []
