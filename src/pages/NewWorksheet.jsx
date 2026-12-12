@@ -95,7 +95,7 @@ export default function NewWorksheet() {
           </div>
           <div className="glass-strong mt-4 p-6" style={{ whiteSpace: 'pre-wrap' }}>
             <h3 className="text-xl font-black mb-3">{LEVELS.find((l) => l.key === level)?.label} — {LEVELS.find((l) => l.key === level)?.desc}</h3>
-            <p className="font-semibold leading-loose" style={{ color: '#e9d5ff' }}>{result[level]?.text || '—'}</p>
+            <p className="font-semibold leading-loose" style={{ color: '#e9d5ff' }}>{result[level]?.text || result[level] || '—'}</p>
           </div>
           <p className="mt-4 text-center font-bold" style={{ color: '#fde68a' }}>⚠️ محتوى مولّد بالذكاء الاصطناعي: راجعه ثم اعتمده قبل وصوله للطلاب</p>
           <div className="mt-4 grid grid-cols-3 gap-3">
