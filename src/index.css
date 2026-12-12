@@ -38,5 +38,7 @@ body {
 select.fdd { width: 100%; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.2); border-radius: 18px; padding: 16px; color: #fff; font-family: inherit; font-size: 17px; font-weight: 800; text-align: center; appearance: none; }
 select.fdd option { color: #1a0b3d; }
 .fdd-label { font-size: 13px; font-weight: 700; color: #c4b5fd; text-align: center; margin-bottom: 6px; }
-.tab { flex: 1; text-align: center; font-size: 16px; font-weight: 800; padding: 14px 6px; border-radius: 16px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); color: #c4b5fd; cursor: pointer; }
+.tab { flex: 0 0 auto; text-align: center; font-size: 16px; font-weight: 800; padding: 14px 6px; border-radius: 16px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); color: #c4b5fd; cursor: pointer; }
 .tab.active { background: linear-gradient(135deg,#fbbf24,#f97316); color: #431407; border: none; }
+
+.flex > .tab { flex: 1 1 0; }
