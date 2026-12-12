@@ -70,7 +70,7 @@ export default function Student() {
       )}
 
       <footer className="mt-auto pt-8">
-        <button className="btn-teal w-full p-5 flex items-center justify-center gap-3 text-xl">
+        <button className="btn-teal w-full p-5 flex items-center justify-center gap-3 text-xl" onClick={() => { const c = prompt("اكتب كود الجلسة:"); if (c) window.location.hash = `#/group/${c.trim().toUpperCase()}` }}>
           🎮 انضم للعب الجماعي
           <span className="text-sm font-bold" style={{ color: '#99f6e4' }}>اكتب كود معلمك والعب بدون حساب</span>
         </button>

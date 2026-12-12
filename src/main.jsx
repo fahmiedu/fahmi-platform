@@ -10,6 +10,9 @@ import TeacherLogin from './pages/TeacherLogin.jsx'
 import NewWorksheet from './pages/NewWorksheet.jsx'
 import GameStudio from './pages/GameStudio.jsx'
 import Play from './pages/Play.jsx'
+import NewSession from './pages/NewSession.jsx'
+import Session from './pages/Session.jsx'
+import GroupPlay from './pages/GroupPlay.jsx'
 import { AuthProvider } from './lib/auth.jsx'
 
 createRoot(document.getElementById('root')).render(
@@ -25,6 +28,9 @@ createRoot(document.getElementById('root')).render(
             <Route path="/teacher/worksheet/new" element={<NewWorksheet />} />
             <Route path="/teacher/games/new" element={<GameStudio />} />
             <Route path="/play/:code" element={<Play />} />
+            <Route path="/teacher/session/new" element={<NewSession />} />
+            <Route path="/session/:id" element={<Session />} />
+            <Route path="/group/:code" element={<GroupPlay />} />
           </Route>
         </Routes>
       </HashRouter>
