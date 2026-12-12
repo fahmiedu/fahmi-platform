@@ -13,7 +13,14 @@ import Play from './pages/Play.jsx'
 import NewSession from './pages/NewSession.jsx'
 import Session from './pages/Session.jsx'
 import GroupPlay from './pages/GroupPlay.jsx'
+import NewPaper from './pages/NewPaper.jsx'
+import SchoolPapers from './pages/SchoolPapers.jsx'
+import PaperPlay from './pages/PaperPlay.jsx'
 import { AuthProvider } from './lib/auth.jsx'
+
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}))
+}
 
 createRoot(document.getElementById('root')).render(
   <React.StrictMode>
@@ -31,6 +38,9 @@ createRoot(document.getElementById('root')).render(
             <Route path="/teacher/session/new" element={<NewSession />} />
             <Route path="/session/:id" element={<Session />} />
             <Route path="/group/:code" element={<GroupPlay />} />
+            <Route path="/teacher/papers/new" element={<NewPaper />} />
+            <Route path="/papers" element={<SchoolPapers />} />
+            <Route path="/paper/:id" element={<PaperPlay />} />
           </Route>
         </Routes>
       </HashRouter>

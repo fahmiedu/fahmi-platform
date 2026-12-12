@@ -52,11 +52,19 @@ export default function Student() {
       {tab === 'مراجعات' && (
         <div className="mt-5 grid grid-cols-2 gap-4">
           {DEMO_REVISIONS.map((r) => (
-            <div key={r.title} className="glass p-5">
-              <span className="text-3xl">{r.icon}</span>
-              <h4 className="mt-2 text-lg font-extrabold">{r.title}</h4>
-              <p className="mt-1 text-sm font-semibold leading-relaxed" style={{ color: '#d8ccff' }}>{r.desc}</p>
-            </div>
+            r.title === 'مراجعات المدارس' ? (
+              <Link key={r.title} to="/papers" className="glass p-5 block">
+                <span className="text-3xl">{r.icon}</span>
+                <h4 className="mt-2 text-lg font-extrabold">{r.title}</h4>
+                <p className="mt-1 text-sm font-semibold leading-relaxed" style={{ color: '#d8ccff' }}>{r.desc} — تنفتح كتدريب تفاعلي ⚡</p>
+              </Link>
+            ) : (
+              <div key={r.title} className="glass p-5">
+                <span className="text-3xl">{r.icon}</span>
+                <h4 className="mt-2 text-lg font-extrabold">{r.title}</h4>
+                <p className="mt-1 text-sm font-semibold leading-relaxed" style={{ color: '#d8ccff' }}>{r.desc}</p>
+              </div>
+            )
           ))}
         </div>
       )}

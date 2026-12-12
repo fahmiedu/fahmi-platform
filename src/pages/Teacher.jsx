@@ -80,7 +80,7 @@ export default function Teacher() {
           <p className="text-sm font-semibold" style={{ color: '#d8ccff' }}>قوالب جاهزة من محتوى درسك</p>
         </Link>
         <Link to="/teacher/session/new" className="glass p-5 block"><span className="text-3xl">⚡</span><h4 className="mt-2 text-lg font-extrabold">جلسة جماعية</h4><p className="text-sm font-semibold" style={{ color: '#d8ccff' }}>منافسة حية بكود دخول ونتائج لحظية</p></Link>
-        <div className="glass p-5 opacity-50"><span className="text-3xl">🏫</span><h4 className="mt-2 text-lg font-extrabold">رفع ورقة مراجعة</h4><p className="text-sm font-semibold" style={{ color: '#d8ccff' }}>قريبًا — المرحلة التالية</p></div>
+        <Link to={`/teacher/papers/new?grade=${gradeId}&semester=${semester}&subject=${subjectId}`} className="glass p-5 block"><span className="text-3xl">🏫</span><h4 className="mt-2 text-lg font-extrabold">رفع ورقة مراجعة</h4><p className="text-sm font-semibold" style={{ color: '#d8ccff' }}>حوّل أوراق مدرستك لتدريب تفاعلي مصحح آليًا</p></Link>
       </div>
 
       <h3 className="mt-8 text-xl font-black" style={{ color: '#fde68a' }}>🕒 آخر ملازمك</h3>
